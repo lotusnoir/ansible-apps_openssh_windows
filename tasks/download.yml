@@ -12,7 +12,7 @@
   register: pri_openssh_tmp
   changed_when: false
 
-- name: Copy OpenSSH zip from {{ openssh_windows_zip_remote_src | ternary("local path", "Ansible controller") }}
+- name: Copy OpenSSH zip from {{ openssh_windows_zip_remote_src | bool | ternary("local path", "Ansible controller") }}
   ansible.windows.win_copy:
     src: '{{ openssh_windows_zip_file }}'
     dest: '{{ pri_openssh_tmp.path }}\OpenSSH-Win.zip'

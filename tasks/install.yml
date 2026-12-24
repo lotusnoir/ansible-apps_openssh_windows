@@ -11,7 +11,10 @@
 
 - name: Download and extract the OpenSSH zip
   ansible.builtin.include_tasks: download.yml
-  when: not pri_openssh_installed.stat.exists
+  when:
+    - not pri_openssh_installed.stat.exists
+    # Nothing is downloaded in check mode: the next tasks would have no file to work on
+    - not ansible_check_mode
 
 - name: Create OPENSSH_HOME environment variable
   ansible.windows.win_environment:
